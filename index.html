@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081426">
+  <title>Adaptive Optics Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./">AO<span>LAB</span></a><div class="topnote">INTERACTIVE PHYSICS LAB · 01</div></header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">WAVEFRONT CONTROL / FOURIER OPTICS</div>
+      <h1>Adaptive Optics<br><em>Simulator</em></h1>
+      <p class="intro">대기 난류로 흐려진 별빛을 가상 파면 센서와 변형 거울로 보정하는 과정을 직접 실험해 보세요.</p>
+      <div class="hero-tags"><span>64 × 64 GRID</span><span>8 × 8 SH SENSOR</span><span>8 × 8 DM ACTUATORS</span></div>
+    </section>
+
+    <section class="control-panel panel">
+      <div class="section-head"><div><div class="eyebrow">EXPERIMENT SETUP</div><h2>실험 조건</h2></div><button id="runBtn" class="primary">시뮬레이션 실행 ↗</button></div>
+      <div class="controls">
+        <label>대기 난류 강도 <strong id="strengthValue">0.35 µm</strong><input id="strength" type="range" min="0.05" max="1.00" value="0.35" step="0.05"></label>
+        <label>보정 반복 횟수 <strong id="iterationValue">4회</strong><input id="iterations" type="range" min="1" max="8" value="4"></label>
+        <label>제어기 이득 <strong id="gainValue">0.70</strong><input id="gain" type="range" min="0.1" max="1" value="0.7" step="0.05"></label>
+        <label>난류 시드 <strong id="seedValue">31415</strong><input id="seed" type="number" min="0" max="999999" value="31415"></label>
+      </div>
+      <div id="status" class="status">준비 완료 · 실행 버튼을 눌러 시뮬레이션을 시작하세요.</div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><div class="eyebrow">01 / ATMOSPHERIC DISTORTION</div><h2>대기 난류와 파면 센서</h2></div><p class="section-desc">센서는 각 렌즈릿 영역의 평균 파면 기울기를 측정합니다.</p></div>
+      <div class="visual-grid three">
+        <article class="viz"><h3>대기 파면</h3><canvas id="atmosphere" width="320" height="320"></canvas><div class="legend">광로차 OPD · µm</div></article>
+        <article class="viz"><h3>센서 X 기울기</h3><canvas id="sensorX" width="320" height="320"></canvas><div class="legend">가로 방향 기울기</div></article>
+        <article class="viz"><h3>센서 Y 기울기</h3><canvas id="sensorY" width="320" height="320"></canvas><div class="legend">세로 방향 기울기</div></article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><div class="eyebrow">02 / WAVEFRONT CONTROL</div><h2>파면 복원과 변형 거울</h2></div><p class="section-desc">측정한 기울기로 파면을 추정하고 거울 표면을 조절합니다.</p></div>
+      <div class="visual-grid three">
+        <article class="viz"><h3>복원된 파면</h3><canvas id="reconstructed" width="320" height="320"></canvas><div class="legend">복원 OPD · µm</div></article>
+        <article class="viz"><h3>변형 거울 표면</h3><canvas id="mirror" width="320" height="320"></canvas><div class="legend">거울 변위 · µm</div></article>
+        <article class="viz"><h3>보정 후 잔여 파면</h3><canvas id="residual" width="320" height="320"></canvas><div class="legend">잔여 OPD · µm</div></article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><div class="eyebrow">03 / FOURIER OPTICS</div><h2>별 이미지 비교</h2></div><p class="section-desc">파면의 위상 오차가 점확산함수(PSF)에 미치는 영향을 확인합니다.</p></div>
+      <div class="visual-grid two">
+        <article class="viz star"><h3>보정 전 · 왜곡된 별빛</h3><canvas id="psfBefore" width="320" height="320"></canvas></article>
+        <article class="viz star"><h3>보정 후 · 개선된 별빛</h3><canvas id="psfAfter" width="320" height="320"></canvas></article>
+      </div>
+    </section>
+
+    <section class="panel metrics">
+      <div class="eyebrow">04 / PERFORMANCE</div><h2>보정 성능</h2>
+      <div class="metric-grid">
+        <div><span>보정 전 RMS</span><strong id="rmsBefore">—</strong><small>µm</small></div>
+        <div><span>보정 후 RMS</span><strong id="rmsAfter">—</strong><small>µm</small></div>
+        <div><span>RMS 감소율</span><strong id="reduction">—</strong><small>%</small></div>
+        <div><span>Strehl Ratio</span><strong id="strehl">—</strong><small>0–1</small></div>
+      </div>
+      <p class="footnote">교육용 수치 모델입니다. 실제 장비의 보정 성능은 센서 잡음, 광학계 보정값, 시간 응답 및 대기 조건에 따라 달라집니다. 기울기 센서로는 파면의 상수 성분(piston)을 측정할 수 없습니다.</p>
+    </section>
+  </main>
+  <footer>ADAPTIVE OPTICS SIMULATOR <span>Built for mathematical exploration · YJH31415</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>

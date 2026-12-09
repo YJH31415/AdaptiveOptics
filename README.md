@@ -1,60 +1,28 @@
 # Adaptive Optics Simulator
 
-A browser-based educational adaptive-optics simulator built with Python and Streamlit.
+**Live website:** https://yjh31415.github.io/AdaptiveOptics/
 
-## Features
+A browser-native educational adaptive-optics simulator. It uses HTML, CSS, and JavaScript and is hosted by GitHub Pages. No Python server or build step is required.
 
-- Spatially correlated atmospheric phase-screen generation using a Kolmogorov-like power spectrum
-- Virtual Shack–Hartmann wavefront sensor (8 × 8 lenslet array)
-- Least-squares wavefront reconstruction from measured slopes
-- Deformable mirror model with Gaussian actuator influence functions
-- Iterative closed-loop correction
-- Fourier-optics point-spread function (PSF) visualization
-- RMS wavefront error and Strehl-ratio metrics
+## Run / deploy
 
-> This is an educational numerical model, not a calibrated instrument simulator. The wavefront sensor uses subaperture-averaged gradients and the reconstruction uses a finite-difference approximation on the lenslet grid.
+1. Open the repository **Settings → Pages**.
+2. Under **Build and deployment**, select **Deploy from a branch**.
+3. Choose branch **main** and folder **/(root)**, then Save.
+4. Open https://yjh31415.github.io/AdaptiveOptics/ after the Pages deployment finishes.
 
-## Run locally
+The root `index.html` is the website entry point.
 
-Python 3.10+ is recommended.
+## Included demonstrations
 
-```bash
-python -m venv .venv
-# Windows: .venv\\Scripts\\activate
-# macOS/Linux:
-source .venv/bin/activate
+- Correlated atmospheric optical-path distortion
+- Virtual 8 × 8 Shack–Hartmann-style subaperture slope display
+- Coarse wavefront reconstruction
+- Gaussian influence-function deformable mirror with 8 × 8 actuators
+- Reflection doubles mirror surface displacement in optical path difference
+- Fourier-optics PSF via a 2D fast Fourier transform
+- RMS wavefront error and Strehl-ratio estimate
 
-pip install -r requirements.txt
-streamlit run app.py
-```
+## Scientific scope
 
-Then open the local URL printed by Streamlit (usually http://localhost:8501).
-
-## Model and units
-
-- Wavefront values are optical path difference (OPD), displayed in micrometres.
-- The deformable-mirror command is physical surface displacement. Reflection doubles its contribution to OPD: corrected OPD = atmosphere OPD + 2 × mirror surface.
-- The Shack–Hartmann sensor measures local wavefront slopes. Spot displacement is proportional to slope and lenslet focal length.
-- A wavefront's piston (constant offset) cannot be recovered from slope measurements; the reconstruction therefore fixes the mean wavefront to zero.
-- Strehl ratio is estimated from the peak of the simulated PSF relative to the ideal pupil PSF.
-
-## Project layout
-
-```text
-app.py
-config.py
-modules/
-  atmosphere.py
-  wavefront_sensor.py
-  reconstruction.py
-  deformable_mirror.py
-  controller.py
-  image_analysis.py
-utils/
-  metrics.py
-  visualization.py
-```
-
-## Limitations
-
-The model uses a single frozen phase screen, a simplified Shack–Hartmann measurement model, finite actuator count, and a static iterative correction loop. It does not model photon noise, detector centroiding, temporal servo dynamics, scintillation, multi-layer turbulence, or a specific telescope's calibrated influence matrix.
+This is a simplified educational model. The phase screen is generated from multi-scale correlated random fields rather than a calibrated atmospheric turbulence generator. The sensor visualizes subaperture-averaged slopes, reconstruction is approximate, and the mirror uses Gaussian actuator influence functions. It is not a substitute for a laboratory AO control system.
